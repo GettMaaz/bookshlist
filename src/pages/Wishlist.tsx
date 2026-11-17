@@ -152,7 +152,7 @@ export function Wishlist() {
     }
 
     async function handleDeleteBook(book: Book, id: number){
-        await fetch(`${API_URL}/wishlists/${id}/books/${encodeURIComponent(book.key)}`, { method: 'DELETE' })
+        await fetch(`${API_URL}/wishlists/${id}/books/${encodeURIComponent(book.key)}?owner=${OWNER}`, { method: 'DELETE' })
         setLists(lists.map((item) => item.id === id?{...item, books: item.books.filter((b) => book.key !== b.key)}:item))
     }
 
