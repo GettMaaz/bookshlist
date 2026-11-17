@@ -99,13 +99,13 @@ export function Wishlist() {
         const res = await fetch(`${API_URL}/wishlists`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ name: listName})
+            body: JSON.stringify({ name: listName, owner: OWNER })
         })
         const created = await res.json()
         await fetch(`${API_URL}/wishlists/${created.id}/books`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ key: bookSelect.key, title: bookSelect.title, author_name: bookSelect.author_name, cover_i: bookSelect.cover_i})
+            body: JSON.stringify({ key: bookSelect.key, title: bookSelect.title, author_name: bookSelect.author_name, cover_i: bookSelect.cover_i, owner: OWNER })
             })
         let newObj = {id: created.id, text: listName, books: [bookSelect]};
         setLists([...lists, newObj])
