@@ -126,7 +126,7 @@ export function Wishlist() {
         await fetch(`${API_URL}/wishlists/${shlistChoose.id}/books`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ key: bookSelect.key, title: bookSelect.title, author_name: bookSelect.author_name, cover_i: bookSelect.cover_i })
+            body: JSON.stringify({ key: bookSelect.key, title: bookSelect.title, author_name: bookSelect.author_name, cover_i: bookSelect.cover_i, owner: OWNER })
         })
         setLists(lists.map((item) => item.id === shlistChoose.id?{...item, books: item.books.some((b) => b.key === bookSelect.key) ? item.books : [...item.books, bookSelect]}:item ))
         setListButton(false)
