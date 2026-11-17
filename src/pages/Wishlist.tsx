@@ -6,6 +6,17 @@ import { Book, WishlistProp } from "../types"
 
 const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3000'
 
+function obtainIdOwner(): string {
+    let id = localStorage.getItem('ownerId')
+    if (!id) {
+        id = crypto.randomUUID()
+        localStorage.setItem('ownerId', id)
+    }
+    return id
+}
+
+const OWNER = obtainIdOwner()
+
 export function Wishlist() {
     const [search, setSearch] = useState("");
     const [data, setData] = useState<Book[]>([]);
@@ -20,7 +31,7 @@ export function Wishlist() {
     const [error, setError] = useState("")
 
     async function nactiKnihy(id: number) {
-    const res = await fetch(`${API_URL}/wishlists/${id}/books`)
+    const res = await fetch(`${API_URL}/wishlists/${id}/books?owner=${OWNER}`)
     const knihy = await res.json()
     return knihy
     }
@@ -28,7 +39,7 @@ export function Wishlist() {
     useEffect(() => {
         async function nacti() {
             try {
-                const res = await fetch(`${API_URL}/wishlists`)
+                const res = await fetch(`${API_URL}/wishlists?owner=${OWNER}`)
                 const data = await res.json()
                 const hotove = await Promise.all(
                     data.map(async (p: { id: number; name: string }) => {
@@ -133,8 +144,7 @@ export function Wishlist() {
     }
 
     async function handleDeleteList(id: number){
-        await fetch(`${API_URL}/wishlists
-            /${id}`, { method: 'DELETE' })
+        await fetch(`${API_URL}/wishlists/${id}`, { method: 'DELETE' })
         setLists(lists.filter((list) => list.id !== id));
         setDialog(false);
         setShlistDelete(null);
