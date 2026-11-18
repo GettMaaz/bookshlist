@@ -144,11 +144,21 @@ export function Wishlist() {
     }
 
     async function handleDeleteList(id: number){
-        await fetch(`${API_URL}/wishlists/${id}?owner=${OWNER}`, { method: 'DELETE' })
-        setLists(lists.filter((list) => list.id !== id));
+        setError('')
         setDialog(false);
         setShlistDelete(null);
-        setShlistChoose(null);
+        try { 
+            const res = await fetch(`${API_URL}/wishlists/${id}?owner=${OWNER}`, { method: 'DELETE' })
+            if (!res.ok) {
+                setError('The wish list could not be deleted.')
+                return
+            }
+            setLists(lists.filter((list) => list.id !== id));
+            setShlistChoose(null);
+        } catch (err) {
+            console.error(err)
+            setError('The wish list could not be deleted.')
+        }
     }
 
     async function handleDeleteBook(book: Book, id: number){
