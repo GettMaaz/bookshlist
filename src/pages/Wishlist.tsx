@@ -162,8 +162,18 @@ export function Wishlist() {
     }
 
     async function handleDeleteBook(book: Book, id: number){
-        await fetch(`${API_URL}/wishlists/${id}/books/${encodeURIComponent(book.key)}?owner=${OWNER}`, { method: 'DELETE' })
-        setLists(lists.map((item) => item.id === id?{...item, books: item.books.filter((b) => book.key !== b.key)}:item))
+        setError('')
+        try {
+            const res = await fetch(`${API_URL}/wishlists/${id}/books/${encodeURIComponent(book.key)}?owner=${OWNER}`, { method: 'DELETE' })
+            if (!res.ok) {
+                setError('The book could not be removed.')
+                return
+            }
+            setLists(lists.map((item) => item.id === id?{...item, books: item.books.filter((b) => book.key !== b.key)}:item))
+        } catch (err) {
+            console.error(err)
+            setError('The book could not be removed.')
+        }
     }
 
     function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
