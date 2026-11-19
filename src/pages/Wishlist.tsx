@@ -121,17 +121,27 @@ export function Wishlist() {
 
     async function handleAddToList(e: React.SyntheticEvent) {
         e.preventDefault()
+        setError('')
         if(!bookSelect) return;
         if(!shlistChoose) return;
-        await fetch(`${API_URL}/wishlists/${shlistChoose.id}/books`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ key: bookSelect.key, title: bookSelect.title, author_name: bookSelect.author_name, cover_i: bookSelect.cover_i, owner: OWNER })
-        })
-        setLists(lists.map((item) => item.id === shlistChoose.id?{...item, books: item.books.some((b) => b.key === bookSelect.key) ? item.books : [...item.books, bookSelect]}:item ))
         setListButton(false)
-        setSearch("")
-        setData([])
+        try {
+            const res = await fetch(`${API_URL}/wishlists/${shlistChoose.id}/books`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ key: bookSelect.key, title: bookSelect.title, author_name: bookSelect.author_name, cover_i: bookSelect.cover_i, owner: OWNER })
+            })
+            if (!res.ok && res.status !== 409) {
+                setError('The book could not be added.')
+                return
+            }
+            setLists(lists.map((item) => item.id === shlistChoose.id?{...item, books: item.books.some((b) => b.key === bookSelect.key) ? item.books : [...item.books, bookSelect]}:item ))
+            setSearch("")
+            setData([])
+        } catch (err) {
+            console.error(err)
+            setError('The book could not be added.')
+        }
     }
     
     function handleShlistChoose(wishlist: WishlistProp) {
