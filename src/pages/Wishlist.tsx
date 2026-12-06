@@ -41,6 +41,10 @@ export function Wishlist() {
         async function nacti() {
             try {
                 const res = await fetch(`${API_URL}/wishlists?owner=${OWNER}`)
+                if (!res.ok) {
+                    setError('Your wishlists could not be loaded.')
+                    return
+                }
                 const data = await res.json()
                 const hotove = await Promise.all(
                     data.map(async (p: { id: number; name: string }) => {
