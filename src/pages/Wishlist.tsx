@@ -51,6 +51,7 @@ export function Wishlist() {
                 setLists(hotove)
             } catch (err) {
                 console.error(err)
+                setError('Your wishlists could not be loaded.')
             }
             finally { setLoading(false) }
         }
