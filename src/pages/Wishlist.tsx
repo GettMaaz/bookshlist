@@ -29,6 +29,7 @@ export function Wishlist() {
     const [shlistDelete, setShlistDelete] = useState<WishlistProp | null>(null)
     const [dialog, setDialog] = useState(false)
     const [error, setError] = useState("")
+    const [loading, setLoading] = useState(true)
 
     async function nactiKnihy(id: number) {
         const res = await fetch(`${API_URL}/wishlists/${id}/books?owner=${OWNER}`)
@@ -51,6 +52,7 @@ export function Wishlist() {
             } catch (err) {
                 console.error(err)
             }
+            finally { setLoading(false) }
         }
         nacti()
     }, [])
@@ -254,6 +256,7 @@ export function Wishlist() {
                 <section>
                     {lists.map((item) => (<div className="flex justify-between items-center bg-orange-300 rounded-xl shadow-sm px-2 mb-2 cursor-pointer" onClick={() => handleShlistChoose(item)} key={item.id}><div>{item.text} ({item.books.length})</div> <button className="font-bold" onClick={(e) => { e.stopPropagation(); handleRemoveDialog(item) }}>×</button></div>))}
                 </section>
+                {loading ? <p>Loading your wishlists... the server may take up to a minute to wake up.</p> : null}
                 {error === "" ? null : <p>{error}</p>}
             </div>
             <div>
