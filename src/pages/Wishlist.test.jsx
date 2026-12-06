@@ -47,7 +47,7 @@ describe("Wishlist component", () => {
         // eslint-disable-next-line no-undef
         global.fetch = vi.fn((url) => {
             if (url.includes("localhost:3000")) {
-                return Promise.resolve({ json: () => Promise.resolve([]) })
+                return Promise.resolve({ ok: true, json: () => Promise.resolve([]) })
             }
             return Promise.resolve({
                 json: () => Promise.resolve({ docs: [{ key: "/works/01LW", title: "Harry Potter", author_name: ["J.K. Rowling"] }] })
@@ -71,7 +71,7 @@ describe("Wishlist component", () => {
         // eslint-disable-next-line no-undef
         global.fetch = vi.fn((url) => {
             if (url.includes("localhost:3000")) {
-                return Promise.resolve({ json: () => Promise.resolve([]) })
+                return Promise.resolve({ ok: true, json: () => Promise.resolve([]) })
             }
             return Promise.resolve({
                 json: () => Promise.resolve({ docs: [{ key: "/works/01LW", title: "Harry Potter", author_name: ["J.K. Rowling"] }] })
