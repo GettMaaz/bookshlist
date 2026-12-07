@@ -8,7 +8,7 @@ describe("Wishlist component", () => {
         // Tests that need specific data override it with their own global.fetch.
         vi.stubGlobal("fetch", vi.fn((url) => {
             if (url.includes("localhost:3000")) {
-                return Promise.resolve({ json: () => Promise.resolve([]) })
+                return Promise.resolve({ ok: true, json: () => Promise.resolve([]) })
             }
             return Promise.resolve({ json: () => Promise.resolve({ docs: [] }) })
         }))
