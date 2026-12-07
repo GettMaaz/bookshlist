@@ -107,4 +107,14 @@ describe("Wishlist component", () => {
         const error = await screen.findByText("The books cloud not be loaded, please check your connection.");
         expect(error).toBeInTheDocument();
     })
-})
+    it("testing load error", async () => {
+        global.fetch = vi.fn((url) => {
+            if (url.includes('localhost:3000')) {
+                return Promise.resolve({ ok: false, status: 500, json: () => Promise.resolve([]) });
+            };
+        });
+        render(<Wishlist />);
+        const error = await screen.findByText("Your wishlists could not be loaded.");
+        expect(error).toBeInTheDocument();
+    });
+});
