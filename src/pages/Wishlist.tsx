@@ -63,11 +63,6 @@ export function Wishlist() {
     }, [])
 
     useEffect(() => {
-        console.log(lists)
-        console.log(shlistChoose)
-    }, [lists, shlistChoose])
-
-    useEffect(() => {
         const timer = setTimeout(() => {
             const fetchBooks = async () => {
                 try {
@@ -75,8 +70,7 @@ export function Wishlist() {
 
                     const data = await response.json();
                     setData(data.docs)
-                    console.log(data.docs)
-                } catch (err) { setError("The books could not be loaded, please check your connection."); console.log(err) }
+                } catch (err) { setError("The books could not be loaded, please check your connection."); console.error(err) }
             }
 
             if (search.length > 3) { fetchBooks() }
