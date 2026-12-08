@@ -104,7 +104,7 @@ describe("Wishlist component", () => {
         render(<Wishlist />);
         const input = screen.getByRole("textbox");
         fireEvent.change(input, { target: { value: "harry" } });
-        const error = await screen.findByText("The books cloud not be loaded, please check your connection.");
+        const error = await screen.findByText("The books could not be loaded, please check your connection.");
         expect(error).toBeInTheDocument();
     })
     it("testing load error", async () => {

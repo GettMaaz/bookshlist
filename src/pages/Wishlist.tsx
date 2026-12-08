@@ -76,7 +76,7 @@ export function Wishlist() {
                     const data = await response.json();
                     setData(data.docs)
                     console.log(data.docs)
-                } catch (err) { setError("The books cloud not be loaded, please check your connection."); console.log(err) }
+                } catch (err) { setError("The books could not be loaded, please check your connection."); console.log(err) }
             }
 
             if (search.length > 3) { fetchBooks() }
