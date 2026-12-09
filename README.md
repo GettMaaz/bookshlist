@@ -16,15 +16,21 @@ A book wishlist app where you can search for books, organize them into custom li
 - 📱 Fully responsive layout (mobile, tablet, desktop)
 - ✅ Tested with Vitest and React Testing Library
 
+## Good to know
+
+- **Guest mode:** There are no accounts. Your wishlists are tied to the browser you use, so clearing your browser data, or opening the app in another browser or on another device, gives you empty lists.
+- **Slow first load:** The backend runs on a free hosting plan and goes to sleep when it isn't used. The first load after a break can take up to a minute, and you'll see a "Loading..." message until it wakes up.
+
 ## Tech Stack
 
-- React + Vite
-- TypeScript
-- Tailwind CSS
-- Vitest / React Testing Library
-- Open Library API
+- **Frontend:** React + Vite, TypeScript, Tailwind CSS, hosted on Vercel
+- **Backend:** Node.js + Express REST API with PostgreSQL, hosted on Render (API) and Neon (database)
+- **Book data:** Open Library API
+- **Testing:** Vitest + React Testing Library
 
 ## Running locally
+
+This repository contains the frontend only. The backend lives in a separate private repository, and the frontend expects its API at `http://localhost:3000` by default.
 
 ```bash
 git clone https://github.com/GettMaaz/bookshlist.git
@@ -33,8 +39,18 @@ npm install
 npm run dev
 ```
 
+To use a different API, create a `.env.local` file in the project root:
+
+```
+VITE_API_URL=https://your-api-url
+```
+
+(without a trailing slash)
+
 ## Running tests
 
 ```bash
 npm run test
 ```
+
+The tests mock all network calls, so no backend is needed to run them.
