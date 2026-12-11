@@ -24,13 +24,13 @@ A book wishlist app where you can search for books, organize them into custom li
 ## Tech Stack
 
 - **Frontend:** React + Vite, TypeScript, Tailwind CSS, hosted on Vercel
-- **Backend:** Node.js + Express REST API with PostgreSQL, hosted on Render (API) and Neon (database)
+- **Backend:** Node.js + Express REST API with PostgreSQL, hosted on Render (API) and Neon (database) — [source code](https://github.com/GettMaaz/bookshlist-api)
 - **Book data:** Open Library API
 - **Testing:** Vitest + React Testing Library
 
 ## Running locally
 
-This repository contains the frontend only. The backend lives in a separate private repository, and the frontend expects its API at `http://localhost:3000` by default.
+This repository contains the frontend only. The backend lives in a separate repository, [bookshlist-api](https://github.com/GettMaaz/bookshlist-api) (setup instructions are in its README). The frontend expects the API at `http://localhost:3000` by default.
 
 ```bash
 git clone https://github.com/GettMaaz/bookshlist.git
